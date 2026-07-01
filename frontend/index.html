@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airbnb Clone - Réservation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🏠 Airbnb Clone</h1>
+        <p class="subtitle">Trouvez votre logement idéal</p>
+    </header>
+
+    <div class="container">
+        <div class="search-section">
+            <h2>Rechercher un logement</h2>
+            <div class="search-bar">
+                <input type="text" id="ville" placeholder="Ville (ex: Paris)">
+                <input type="number" id="prix_max" placeholder="Prix max/nuit (€)">
+                <select id="type">
+                    <option value="">Tous les types</option>
+                    <option value="appartement">Appartement</option>
+                    <option value="villa">Villa</option>
+                    <option value="studio">Studio</option>
+                    <option value="loft">Loft</option>
+                    <option value="chalet">Chalet</option>
+                </select>
+                <button onclick="rechercher()">🔍 Rechercher</button>
+            </div>
+        </div>
+
+        <div class="results-section">
+            <h2>Résultats</h2>
+            <div id="resultats"></div>
+        </div>
+
+        <div class="reservations-section">
+            <h2>Mes Réservations</h2>
+            <button onclick="afficherReservations()">📋 Voir mes réservations</button>
+            <div id="liste-reservations"></div>
+        </div>
+    </div>
+
+    <!-- Modal pour réservation -->
+    <div id="modal-reservation" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fermerModal()">&times;</span>
+            <h2>Réserver ce logement</h2>
+            <form id="form-reservation" onsubmit="soumettreReservation(event)">
+                <input type="hidden" id="logement_id">
+                <div class="form-group">
+                    <label for="nom_client">Nom complet :</label>
+                    <input type="text" id="nom_client" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email :</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="date_debut">Date de début :</label>
+                    <input type="date" id="date_debut" required>
+                </div>
+                <div class="form-group">
+                    <label for="date_fin">Date de fin :</label>
+                    <input type="date" id="date_fin" required>
+                </div>
+                <div class="form-group">
+                    <label>Prix total : <span id="prix_total_display">0</span> €</label>
+                    <input type="hidden" id="prix_total">
+                </div>
+                <button type="submit" class="btn-submit">Confirmer la réservation</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Airbnb Clone - Projet Master 1 Lead Développeur Full Stack</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
