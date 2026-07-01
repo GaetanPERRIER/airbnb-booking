@@ -51,19 +51,19 @@
                 <input type="hidden" id="logement_id">
                 <div class="form-group">
                     <label for="nom_client">Nom complet :</label>
-                    <input type="text" id="nom_client" required>
+                    <input type="text" id="nom_client" required minlength="2" placeholder="Votre nom">
                 </div>
                 <div class="form-group">
                     <label for="email">Email :</label>
-                    <input type="email" id="email" required>
+                    <input type="email" id="email" required placeholder="exemple@email.com">
                 </div>
                 <div class="form-group">
                     <label for="date_debut">Date de début :</label>
-                    <input type="date" id="date_debut" required>
+                    <input type="date" id="date_debut" required min="">
                 </div>
                 <div class="form-group">
                     <label for="date_fin">Date de fin :</label>
-                    <input type="date" id="date_fin" required>
+                    <input type="date" id="date_fin" required min="">
                 </div>
                 <div class="form-group">
                     <label>Prix total : <span id="prix_total_display">0</span> €</label>
