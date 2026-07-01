@@ -2,16 +2,27 @@ const API_URL = '/api';
 
 let logementSelectionne = null;
 
-// Rechercher des logements
+// Rechercher des logements avec filtres avancés
 async function rechercher() {
     const ville = document.getElementById('ville').value;
     const prix_max = document.getElementById('prix_max').value;
     const type = document.getElementById('type').value;
 
+    // Construction de l'URL avec validation des paramètres
     let url = `${API_URL}/logements?`;
-    if (ville) url += `ville=${encodeURIComponent(ville)}&`;
-    if (prix_max) url += `prix_max=${prix_max}&`;
-    if (type) url += `type=${type}&`;
+    const params = [];
+
+    if (ville && ville.trim()) {
+        params.push(`ville=${encodeURIComponent(ville.trim())}`);
+    }
+    if (prix_max && prix_max > 0) {
+        params.push(`prix_max=${prix_max}`);
+    }
+    if (type && type.trim()) {
+        params.push(`type=${encodeURIComponent(type)}`);
+    }
+
+    url += params.join('&');
 
     try {
         const response = await fetch(url);
