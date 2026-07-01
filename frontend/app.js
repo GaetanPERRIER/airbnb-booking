@@ -58,7 +58,7 @@ function afficherResultats(logements) {
     `).join('');
 }
 
-// Ouvrir le modal de réservation
+// Ouvrir le modal de réservation avec validation des dates
 function ouvrirModalReservation(id, titre, prixNuit) {
     logementSelectionne = { id, titre, prixNuit };
     document.getElementById('logement_id').value = id;
@@ -69,6 +69,11 @@ function ouvrirModalReservation(id, titre, prixNuit) {
     document.getElementById('logement_id').value = id;
     document.getElementById('prix_total_display').textContent = '0';
     document.getElementById('prix_total').value = '0';
+
+    // Définir la date minimale à aujourd'hui
+    const aujourdhui = new Date().toISOString().split('T')[0];
+    document.getElementById('date_debut').setAttribute('min', aujourdhui);
+    document.getElementById('date_fin').setAttribute('min', aujourdhui);
 
     // Calculer le prix automatiquement lors du changement de dates
     document.getElementById('date_debut').addEventListener('change', calculerPrix);
