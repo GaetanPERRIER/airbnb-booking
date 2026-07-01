@@ -16,7 +16,7 @@ services:
 
   api:
     build: ./api
-    image: airbnb-api:1.0
+    image: gaetanperrier/airbnb-api:1.0
     container_name: airbnb-api
     environment:
       - PORT=3000

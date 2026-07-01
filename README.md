@@ -46,7 +46,7 @@ L'application utilise une architecture microservices conteneurisée avec Docker 
 
 1. **Cloner le repository**
 ```bash
-git clone https://github.com/VOTRE_USERNAME/airbnb-booking.git
+git clone https://github.com/GaetanPERRIER/airbnb-booking.git
 cd airbnb-booking
 ```
 
@@ -115,14 +115,14 @@ curl -X POST http://localhost:8080/api/reservations \
 
 ```bash
 cd api
-docker build -t VOTRE_USERNAME/airbnb-api:1.0 .
+docker build -t gaetanperrier/airbnb-api:1.0 .
 ```
 
 ### Publier l'image sur Docker Hub
 
 ```bash
 docker login
-docker push VOTRE_USERNAME/airbnb-api:1.0
+docker push gaetanperrier/airbnb-api:1.0
 ```
 
 ### Commandes Docker Compose utiles
@@ -258,17 +258,17 @@ Ce projet a été réalisé dans le cadre du Master 1 Lead Développeur Full Sta
 
 L'image Docker de l'API est disponible sur Docker Hub :
 
-🔗 https://hub.docker.com/r/VOTRE_USERNAME/airbnb-api
+🔗 https://hub.docker.com/r/gaetanperrier/airbnb-api
 
 ```bash
-docker pull VOTRE_USERNAME/airbnb-api:1.0
+docker pull gaetanperrier/airbnb-api:1.0
 ```
 
 ## 👤 Auteur
 
-**Votre Nom**
-- GitHub : [@VOTRE_USERNAME](https://github.com/VOTRE_USERNAME)
-- Email : votre.email@example.com
+**Gaëtan PERRIER**
+- GitHub : [@GaetanPERRIER](https://github.com/GaetanPERRIER)
+- Projet : Master 1 Lead Développeur Full Stack
 
 ## 📄 Licence
 
